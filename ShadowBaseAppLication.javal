@@ -1,0 +1,20 @@
+package com.shadowbase;
+
+public class ShadowBaseApplication {
+
+    public static void main(String[] args) {
+
+        System.out.println("====================================");
+        System.out.println("       SHADOWBASE PROJECT");
+        System.out.println("====================================");
+
+        System.out.println("Project: Zero-Downtime Schema Migration");
+        System.out.println("Domain: Java Development");
+        System.out.println("Internship: Infotact Solutions");
+
+        System.out.println("------------------------------------");
+        System.out.println("Application Started Successfully!");
+        System.out.println("------------------------------------");
+
+    }
+}
