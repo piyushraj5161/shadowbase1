@@ -1,14 +1,29 @@
-name: ShadowBase Java Build
+name: ShadowBase Database Migration Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
-  build:
+  migration-test:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: shadowbase
+          POSTGRES_PASSWORD: shadowbase123
+          POSTGRES_DB: shadowbase_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U shadowbase -d shadowbase_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout Repository
@@ -21,5 +36,9 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build Project
-        run: mvn clean package
+      - name: Run Flyway Migrations
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/shadowbase_db
+          DB_USER: shadowbase
+          DB_PASSWORD: shadowbase123
+        run: mvn -B clean compile exec:java -Dexec.mainClass="com.shadowbase.MigrationRunner"
