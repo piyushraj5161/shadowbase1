@@ -47,3 +47,9 @@ jobs:
           PGPASSWORD: shadowbase123
         run: |
           psql -h localhost -U shadowbase -d shadowbase_db -v ON_ERROR_STOP=1 -c "SELECT id, full_name, email FROM customers;"
+      - name: Show Migration History
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/shadowbase_db
+          DB_USER: shadowbase
+          DB_PASSWORD: shadowbase123
+        run: mvn -B exec:java -Dexec.mainClass="com.shadowbase.MigrationHistory"
