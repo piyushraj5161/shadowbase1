@@ -4,48 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShadowBase Dashboard</title>
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background:#101827;
-    color:white;
-    font-family:Arial;
-    padding:25px;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+    margin: 0;
 }
+
 header {
-    font-size:28px;
-    font-weight:bold;
-    padding:20px;
-    background:#1d2b42;
-    border-radius:12px;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 20px;
+    background: #1d2b42;
+    border-radius: 12px;
 }
+
+h2 {
+    margin-top: 30px;
+}
+
 .cards {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:20px;
-    margin-top:25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
 }
+
 .card {
-    background:#1d2b42;
-    padding:25px;
-    border-radius:12px;
+    background: #1d2b42;
+    padding: 25px;
+    border-radius: 12px;
 }
-.value {color:#55d6a1;font-size:22px;}
-button {
-    background:#2878e8;
-    color:white;
-    padding:14px 22px;
-    border:0;
-    border-radius:8px;
-    cursor:pointer;
+
+.value {
+    color: #55d6a1;
+    font-size: 22px;
+    font-weight: bold;
 }
+
 #history {
-    background:#1d2b42;
-    padding:20px;
-    margin-top:20px;
-    border-radius:10px;
+    background: #1d2b42;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #40516b;
+}
+
+th {
+    color: #55d6a1;
+}
+
+.success {
+    color: #55d6a1;
+    font-weight: bold;
+}
+
+.note {
+    color: #b8c5d8;
+    margin-top: 20px;
+    font-size: 14px;
 }
 </style>
 </head>
+
 <body>
 
 <header>ShadowBase Dashboard</header>
@@ -53,37 +93,59 @@ button {
 <h2>Zero-Downtime Schema Migration</h2>
 
 <div class="cards">
-<div class="card">
-<h3>Database Status</h3>
-<p class="value">Not Connected</p>
+
+    <div class="card">
+        <h3>Database Test</h3>
+        <p class="value">Successful</p>
+    </div>
+
+    <div class="card">
+        <h3>Migration Status</h3>
+        <p class="value">Completed</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Migrations</h3>
+        <p class="value">2</p>
+    </div>
+
 </div>
 
-<div class="card">
-<h3>Migration Status</h3>
-<p class="value" id="status">Pending</p>
-</div>
-
-<div class="card">
-<h3>Total Migrations</h3>
-<p class="value">2</p>
-</div>
-</div>
-
-<h2>Migration Control</h2>
-<button onclick="startMigration()">Start Migration</button>
+<h2>Migration History</h2>
 
 <div id="history">
-<h3>Migration History</h3>
-<p>No migration executed yet.</p>
+
+<table>
+<thead>
+<tr>
+    <th>Version</th>
+    <th>Description</th>
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td>V1</td>
+    <td>Create Initial Schema</td>
+    <td class="success">Success ✓</td>
+</tr>
+
+<tr>
+    <td>V2</td>
+    <td>Add Email Column</td>
+    <td class="success">Success ✓</td>
+</tr>
+</tbody>
+</table>
+
 </div>
 
-<script>
-function startMigration() {
-document.getElementById("status").innerText="Demo Requested";
-document.getElementById("history").innerHTML +=
-"<p>Demo request created. Backend is not connected.</p>";
-}
-</script>
+<p class="note">
+Migration results shown here are based on the successful
+GitHub Actions test. This dashboard is currently static
+and is not connected to a live database.
+</p>
 
 </body>
 </html>
