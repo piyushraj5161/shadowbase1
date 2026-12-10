@@ -41,8 +41,8 @@ jobs:
           DB_URL: jdbc:postgresql://localhost:5432/shadowbase_db
           DB_USER: shadowbase
           DB_PASSWORD: shadowbase123
-        run: mvn -B clean compile exec:java -Dexec.mainClass="com.shadowbase.MigrationRunner"
-- name: Verify Database Schema
+        run: mvn -B clean compile exec:java -Dexec.mainClass="com.shadowbase.MigrationRunner" 
+      - name: Verify Database Schema
         env:
           PGPASSWORD: shadowbase123
         run: |
